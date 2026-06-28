@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>计算机组成与结构复习题库</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            flex-shrink: 0;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .chapter-list {
+            list-style: none;
+        }
+
+        .chapter-list li {
+            margin-bottom: 8px;
+        }
+
+        .chapter-list button {
+            width: 100%;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            color: #555;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chapter-list button:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .chapter-list button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .chapter-count {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            background: rgba(0,0,0,0.1);
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .sidebar .chapter-list button.active .chapter-count {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .controls {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+
+        .controls h4 {
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102,126,234,0.4);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #555;
+            border: 1px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(17,153,142,0.4);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #fc4a1a 0%, #f7b733 100%);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(252,74,26,0.4);
+        }
+
+        .progress {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .progress-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-left: 4px solid #667eea;
+        }
+
+        .question-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+        }
+
+        .question-card.mastered {
+            border-left-color: #11998e;
+            background: #f8fff9;
+        }
+
+        .question-card.review {
+            border-left-color: #fc4a1a;
+            background: #fff8f7;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .question-number {
+            font-size: 0.85rem;
+            color: #667eea;
+            font-weight: 600;
+            background: rgba(102,126,234,0.1);
+            padding: 4px 10px;
+            border-radius: 15px;
+        }
+
+        .question-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s ease;
+        }
+
+        .action-btn-master {
+            background: rgba(17,153,142,0.1);
+            color: #11998e;
+        }
+
+        .action-btn-master:hover {
+            background: rgba(17,153,142,0.2);
+        }
+
+        .action-btn-review {
+            background: rgba(252,74,26,0.1);
+            color: #fc4a1a;
+        }
+
+        .action-btn-review:hover {
+            background: rgba(252,74,26,0.2);
+        }
+
+        .action-btn-reset {
+            background: rgba(102,126,234,0.1);
+            color: #667eea;
+        }
+
+        .action-btn-reset:hover {
+            background: rgba(102,126,234,0.2);
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            color: #333;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .answer-section {
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .answer-section.hidden {
+            max-height: 0;
+            opacity: 0;
+        }
+
+        .answer-section.visible {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        .answer-toggle {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .answer-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102,126,234,0.4);
+        }
+
+        .answer-content {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 15px;
+            line-height: 1.8;
+            color: #444;
+            font-size: 1rem;
+        }
+
+        .answer-content p {
+            margin-bottom: 12px;
+        }
+
+        .answer-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .empty-state {
+            background: white;
+            border-radius: 16px;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .empty-state h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #666;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            background: white;
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .filter-tabs button {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            background: #f8f9fa;
+            color: #555;
+        }
+
+        .filter-tabs button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .filter-tabs button:hover:not(.active) {
+            background: #e9ecef;
+        }
+
+        .current-chapter-info {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .current-chapter-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .current-chapter-stats {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                position: static;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            .question-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .question-actions {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 计算机组成与结构复习题库</h1>
+        <p>PPT全覆盖 · 共6章 · 夯实基础</p>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h3>📖 章节导航</h3>
+            <ul class="chapter-list" id="chapterList"></ul>
+
+            <div class="controls">
+                <h4>⚙️ 刷题模式</h4>
+                <div class="btn-group">
+                    <button class="btn btn-primary" id="btnRandom">🔀 随机出题</button>
+                    <button class="btn btn-secondary" id="btnShuffle">🔄 打乱顺序</button>
+                    <button class="btn btn-secondary" id="btnCollapseAll">🙈 全部收起答案</button>
+                    <button class="btn btn-secondary" id="btnExpandAll">👀 全部展开答案</button>
+                </div>
+            </div>
+
+            <div class="controls">
+                <h4>📊 统计筛选</h4>
+                <div class="btn-group">
+                    <button class="btn btn-success" id="btnShowMastered">✅ 只看已掌握</button>
+                    <button class="btn btn-warning" id="btnShowReview">⚠️ 只看待复习</button>
+                    <button class="btn btn-secondary" id="btnShowAll">📋 显示全部</button>
+                </div>
+            </div>
+
+            <div class="progress">
+                <div class="progress-item">
+                    <span>已掌握</span>
+                    <span id="masteredCount">0</span>
+                </div>
+                <div class="progress-item">
+                    <span>待复习</span>
+                    <span id="reviewCount">0</span>
+                </div>
+                <div class="progress-item">
+                    <span>总题数</span>
+                    <span id="totalCount">0</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="current-chapter-info" id="currentChapterInfo">
+                <span class="current-chapter-title">请选择章节开始刷题</span>
+                <span class="current-chapter-stats">共 0 题</span>
+            </div>
+
+            <div class="filter-tabs">
+                <button class="active" data-filter="all">全部</button>
+                <button data-filter="mastered">已掌握</button>
+                <button data-filter="review">待复习</button>
+            </div>
+
+            <div id="questionContainer"></div>
+        </main>
+    </div>
+
+    <script>
+        const data = {
+            "title": "计算机组成与结构复习题库（PPT全覆盖）",
+            "chapters": [
+                {
+                    "chapterName": "第一章 概论",
+                    "questionList": [
+                        { "question": "简述计算机体系结构与计算机组成的概念", "answer": "1.计算机体系结构：机器级程序员可见的系统属性，是软硬件分界面，包含指令集、寻址方式、存储结构、I/O机制等；2.计算机组成：实现体系结构的硬件逻辑，研究ALU、控制器、总线、时序电路等硬件如何实现架构规定的全部功能。" },
+                        { "question": "冯诺依曼体系结构由哪些硬件组成？主机内存在哪两类信息流？", "answer": "五大硬件：运算器、控制器、存储器、输入设备、输出设备；主机两类信息流：数据流（指令、运算数据、结果）、控制流（控制器发出的各类控制信号）。" },
+                        { "question": "计算机软件分为哪两大类？分别包含什么内容？", "answer": "1.系统软件：操作系统、编译程序、汇编程序、驱动、数据库管理系统，用于管理硬件资源；2.应用软件：办公软件、设计工具、游戏、数据分析程序，面向用户业务需求。" },
+                        { "question": "简述机器语言、汇编语言、高级语言的区别与联系，并列举常见高级语言", "answer": "区别：1.机器语言：二进制代码，CPU可直接执行，硬件绑定、可读性差；2.汇编语言：助记符编写，需汇编器翻译，贴近底层硬件；3.高级语言：贴近自然语言，与硬件无关，经编译/解释转机器码。联系：三层语言逐层翻译，最终都转为机器语言才能执行。常见高级语言：Python、Java、C、C++、Go、C#、JavaScript、MATLAB、R、PHP、Swift、Kotlin。" },
+                        { "question": "计算机系统由底层到上层的层次结构是什么？", "answer": "微程序级 → 机器语言级 → 汇编语言级 → 高级语言级 → 应用程序级。" },
+                        { "question": "虚拟机的含义是什么？", "answer": "由上层软件抽象虚拟出的计算机，屏蔽底层真实硬件差异，上层程序无需感知底层硬件结构，仅与虚拟接口交互。" },
+                        { "question": "存储程序工作原理是什么？计算机基本工作流程？", "answer": "原理：程序指令与数据统一存放在主存，CPU自动按顺序取指、译码、执行；工作流程循环：取指令→指令译码→读取操作数→运算处理→保存结果。" },
+                        { "question": "计算机常用性能指标有哪些？", "answer": "主频、CPI（单条指令时钟周期）、MIPS、FLOPS、存储容量、存取周期、总线带宽。" }
+                    ]
+                },
+                {
+                    "chapterName": "第二章 运算方法和运算器",
+                    "questionList": [
+                        { "question": "原码、反码、补码、移码各自核心特点是什么？", "answer": "1.原码：符号区分正负，数值与真值一致，0有两种表示；2.反码：正数同原码，负数符号不变数值取反，0两种表示；3.补码：正数同原码，负数取反加一，0唯一，加减运算统一；4.移码：补码符号位取反，多用于浮点数阶码，方便数值比较。" },
+                        { "question": "定点数与浮点数有何区别？规格化浮点数的作用？", "answer": "定点数：小数点固定，分定点整数/小数，表示范围小；浮点数：阶码+尾数组成，小数点浮动，表示范围更大。规格化作用：最大化尾数有效数字，提升精度，消除同一数值多种存储形式。" },
+                        { "question": "规格化与非规格化浮点数有哪些典型表示值？", "answer": "包含最大正数、最小正数、最大负数、最小负数；规格化尾数高位为有效1，精度更高；非规格化尾数高位存在无效0，精度损耗大。" },
+                        { "question": "十进制数的二进制编码是什么？", "answer": "8421 BCD码，使用4位二进制编码表示1位十进制数字0~9。" },
+                        { "question": "补码加减法三种溢出判别方法是什么？", "answer": "1.双符号位法：运算后两个符号位不同即溢出；2.单符号进位法：符号位进位与最高数值位进位不一致则溢出；3.符号判断法：两正数相加结果为负、两负数相加结果为正，判定溢出。" },
+                        { "question": "简述原码一位乘、原码一位除、Booth补码一位乘、补码一位除算法思想", "answer": "1.原码一位乘：符号单独异或，数值绝对值移位累加；2.原码一位除（恢复余数）：逐次减去除数，不够减则恢复余数；3.Booth算法：乘数最低附加1位，依据相邻两位执行加0、加[X]补、加[-X]补，统一正负乘数运算；4.补码不恢复余数除法：加减交替运算，无需恢复余数。" },
+                        { "question": "运算器由哪些基础部件组成？", "answer": "ALU算术逻辑单元、通用寄存器组、多路选择器、移位电路、进位控制电路、内部数据传输通路。" },
+                        { "question": "串行进位加法器与并行进位加法器优缺点？提升加法器速度的方案？", "answer": "串行进位：电路简单，进位逐级传递，运算慢；并行先行进位：同时生成全部进位，速度快，硬件复杂。提速方案：并行进位、分组并行进位。" },
+                        { "question": "分组并行进位加法器设计思路与进位表达式含义？", "answer": "将加法器分组，组内并行进位、组间串行进位；通过进位生成函数Gi、进位传递函数Pi计算每组进位信号，大幅缩短进位传输延迟。" },
+                        { "question": "硬件如何实现各类逻辑运算？", "answer": "ALU内部集成与、或、非、异或逻辑门，控制器发送选择信号，切换输出对应逻辑运算结果。" },
+                        { "question": "定点运算器数据通路设计方法是什么？", "answer": "规划通用寄存器、ALU、移位器、总线的传输线路，搭配多路选择器控制数据流向，满足加减乘除、移位、逻辑运算的数据传输需求。" },
+                        { "question": "数据校验码的概念？奇偶校验码设计思路与实现电路？", "answer": "数据校验码：原始数据增加校验位，用于检测存储/传输错误；奇偶校验：增加1位校验位，使整体1的个数为奇/偶数，电路由异或门构成，仅能检测1位错，无法纠错。" },
+                        { "question": "海明校验码设计思路、纠错原理与实现电路？", "answer": "插入多位校验位，每一位数据被多组校验位覆盖；出错后根据校验码错误组合定位出错比特，可检1位错并自动纠错；电路由多组异或门搭建。" },
+                        { "question": "循环冗余校验码（CRC）设计与检错原理？", "answer": "基于模2除法生成校验余数；检错能力极强，可检测连续多位错误，广泛用于磁盘、总线传输；仅具备检错能力，不能自动纠错。" }
+                    ]
+                },
+                {
+                    "chapterName": "第三章 主存储器与存储体系",
+                    "questionList": [
+                        { "question": "存储器如何分类？主存主要技术指标有哪些？", "answer": "分类：按读写分为RAM、ROM；按存储层级分为Cache、主存、辅存。技术指标：存储容量、存取周期、存储器带宽。" },
+                        { "question": "按字节编址下多字节数据存放存在什么问题？大小端模式区别？", "answer": "存在大小端存储差异；大端：低地址存放数据高位；小端：低地址存放数据低位。" },
+                        { "question": "Cache、主存、辅存三级存储系统各自作用？", "answer": "Cache：高速缓存，缓解CPU与主存速度差距；主存：存放运行程序与临时数据；辅存：长期海量数据存储，解决内存容量不足。" },
+                        { "question": "SRAM与DRAM存储电路、芯片结构、读写过程有什么区别？", "answer": "SRAM：触发器存储，无需刷新，速度快、成本高，用作Cache；DRAM：电容存储电荷，需定期刷新，容量大、价格低，用作主存；读写分别完成电容充放电操作。" },
+                        { "question": "ROM分为哪些类型？各自特征？", "answer": "掩膜ROM：出厂固化，不可改写；PROM：一次性可编程；EPROM：紫外线擦除重写；EEPROM：电信号擦写；Flash闪存：块级擦写，广泛用于U盘、固态硬盘。" },
+                        { "question": "主存位扩展、字扩展分别解决什么问题？存储器如何连接CPU？", "answer": "位扩展：单芯片数据位宽不足，多片并联扩充位数；字扩展：单芯片存储字数不足，多片扩充总容量；连接：地址线接译码器，数据线并联，读写控制线统一接入CPU控制引脚。" },
+                        { "question": "DRAM三种刷新方式及特点？DRAM控制器功能？", "answer": "1.集中刷新：集中批量刷新，存在长时间访问死区；2.分散刷新：每个存取周期拆分刷新，无死区、整体速度下降；3.异步刷新：均匀分配刷新时间，工程最常用。DRAM控制器：自动生成刷新地址与时序，控制电容刷新操作。" },
+                        { "question": "提高CPU与主存数据传输速率的方法有哪些？", "answer": "引入Cache、多体交叉存储器、加宽数据总线、流水线存取、高速异步传输。" },
+                        { "question": "Cache三种地址映像方式及优缺点？", "answer": "1.直接映射：硬件简单，块冲突概率高；2.全相联映射：冲突最少，硬件复杂、查找速度慢；3.组相联映射：内存块分组，组内全相联，速度与硬件成本折中，综合性能最优。" },
+                        { "question": "Cache替换算法FIFO、LRU含义？", "answer": "FIFO先进先出：淘汰最早调入缓存的数据块；LRU最近最少使用：淘汰长期未访问块，缓存命中率更高。" },
+                        { "question": "Cache与主存一致性问题是什么？两种解决策略？", "answer": "CPU修改Cache数据后，主存数据与缓存不一致；策略：写直达（修改同时更新主存）、写回法（仅淘汰块时更新主存）。" },
+                        { "question": "主存-Cache体系与主存-虚拟存储器体系核心差异？", "answer": "Cache由硬件全自动管理，对程序员透明，解决CPU与主存速度差；虚拟存储器由操作系统+页表硬件协同管理，解决物理内存容量不足。" },
+                        { "question": "页式、段式、段页式虚拟存储器工作原理与特点？", "answer": "页式：页面大小固定，内存分配简单，无程序逻辑划分；段式：按程序逻辑分段，段长可变，易产生内存碎片；段页式：先分段、段内分页，结合两者优势，现代操作系统主流方案。" }
+                    ]
+                },
+                {
+                    "chapterName": "第四章 指令系统",
+                    "questionList": [
+                        { "question": "一条指令包含哪四个核心要素？", "answer": "操作码、源操作数地址、目的操作数地址、下一条指令地址。" },
+                        { "question": "如何设计合理的指令格式？", "answer": "划分独立操作码字段与地址码字段，根据地址数量分为零/一/二/三地址指令，平衡指令字长、寻址能力与译码复杂度。" },
+                        { "question": "指令按地址数目分为哪几类？", "answer": "零地址指令、一地址指令、二地址指令、三地址指令。" },
+                        { "question": "操作码两种编码方式是什么？", "answer": "固定长度操作码、扩展操作码（变长操作码）。" },
+                        { "question": "操作码扩展技术作用？", "answer": "短指令使用短操作码，空闲编码位为长指令扩展操作码；有限指令字长下扩充指令总量，兼顾短指令译码速度与指令丰富度。" },
+                        { "question": "指令长度与机器字长存在什么关系？等长、变长指令字概念？", "answer": "指令字长可等于、大于机器字长；等长指令：全部指令长度固定，译码简单；变长指令：指令长度不统一，节省存储空间。" },
+                        { "question": "常见数据寻址方式，写出对应有效地址EA表达式", "answer": "1.直接寻址：EA=地址码；2.寄存器间接寻址：EA=(寄存器)；3.变址寻址：EA=变址寄存器+偏移量；4.基址寻址：EA=基址寄存器+偏移量；5.相对寻址：EA=PC程序计数器+偏移量。" },
+                        { "question": "计算机基本指令包含哪些功能类型？", "answer": "算术运算、逻辑运算、数据传送、移位、条件/无条件转移、输入输出、停机指令。" },
+                        { "question": "CISC与RISC指令系统区别？RISC核心特征？", "answer": "CISC：指令数量多、功能复杂、变长指令、支持多类寻址、微程序实现；RISC特征：指令数量少、定长指令、仅Load/Store可访问内存、大量通用寄存器、单周期执行、硬布线控制器。" },
+                        { "question": "教学计算机指令系统作用？", "answer": "简化小型指令集，用于课堂演示CPU取指、译码、执行完整流程，直观理解硬件与指令交互逻辑。" }
+                    ]
+                },
+                {
+                    "chapterName": "第五章 CPU",
+                    "questionList": [
+                        { "question": "控制器功能、基本组成与分类？", "answer": "功能：取指令、译码、生成微操作控制信号、整机时序管控；组成：IR指令寄存器、PC程序计数器、时序部件、控制信号生成单元；分类：微程序控制器、硬布线控制器。" },
+                        { "question": "时序系统相关概念：指令周期、机器周期、节拍脉冲、总线周期、多级时序关系？", "answer": "指令周期：完整执行一条指令总时长；机器周期：完成取指/访存等单一基础操作；节拍脉冲：最小时序单位；总线周期：CPU访问总线一次的周期；多级时序：节拍→机器周期→指令周期层层嵌套。" },
+                        { "question": "同步、异步、联合三种时序控制方式区别？", "answer": "同步：统一全局时钟，所有部件同步工作；异步：部件间握手信号通信，匹配各自运行速度；联合控制：核心部件同步，慢速外设异步，现代CPU主流。" },
+                        { "question": "CPU执行指令完整基本过程？", "answer": "取指令→PC自增→指令存入IR译码→读取源操作数→运算/逻辑处理→结果写入目标地址。" },
+                        { "question": "模型机CPU内部数据通路作用？", "answer": "定义寄存器、ALU、总线之间数据传输路径，规定运算、访存、转移指令的数据流动路线。" },
+                        { "question": "微程序基础概念：微命令、微操作、微指令、微程序、微周期？", "answer": "微操作：硬件最小控制动作；微命令：产生微操作的控制信号；微指令：存放一组微命令；微程序：多条微指令有序集合；微周期：读取并执行一条微指令的完整时间。" },
+                        { "question": "微程序控制基本原理与微程序控制器工作流程？", "answer": "原理：机器指令对应一段微程序，存控制存储器；流程：取机器指令→操作码映射微程序入口→逐条读取微指令输出控制信号→生成下一条微地址直至指令执行完毕。" },
+                        { "question": "微指令编码方法、微程序流控制（入口、后继微地址形成）？", "answer": "编码：直接编码、字段编码、间接编码；微地址形成：操作码映射入口地址，增量、转移、判定逻辑生成下一条微地址。" },
+                        { "question": "微程序定序器组成与功能？", "answer": "包含微PC、地址转移逻辑；自动保存当前微地址，生成下一条微指令地址，支持微程序跳转、分支。" },
+                        { "question": "水平型、垂直型微指令各自特征？", "answer": "水平微指令：一条包含大量并行微命令，微程序短，硬件复杂；垂直微指令：一条仅单一微操作，微程序长，结构简单。" },
+                        { "question": "整机概念与教学机系统构成？", "answer": "整机概念：打通指令、CPU、存储器、总线完整运行链路；教学机：简化CPU、主存、外设、控制单元，用于实验分析数据通路与时序。" },
+                        { "question": "如何分析运算指令的数据通路、控制信号与时序关系？", "answer": "1.梳理数据从源寄存器→ALU→目标寄存器传输路径；2.列出每一步所需读写、运算、移位控制信号；3.按节拍顺序排列各控制信号触发时序。" },
+                        { "question": "硬布线控制器与微程序控制器异同？", "answer": "相同：均可生成控制信号、完成指令执行；不同：硬布线速度快，修改指令需重设计电路；微程序灵活，修改微代码即可更新指令，运行速度更慢。" },
+                        { "question": "硬布线控制器设计思想与步骤？", "answer": "思想：依据微操作时序逻辑搭建组合逻辑电路；步骤：列出所有指令微操作、整理时序、化简逻辑表达式、搭建门电路阵列。" },
+                        { "question": "CPU执行指令三种控制方式？", "answer": "同步控制、异步控制、联合控制。" },
+                        { "question": "CPU流水线工作原理？", "answer": "将指令拆分为取指、译码、执行、访存、写回多级阶段，多条指令在不同阶段并行重叠执行，提升指令吞吐率。" }
+                    ]
+                },
+                {
+                    "chapterName": "第六章 计算机硬件设计",
+                    "questionList": [
+                        { "question": "计算机硬件完整设计流程？", "answer": "需求分析→指令系统定义→整机架构设计→部件逻辑设计→仿真验证→集成电路流片生产。" },
+                        { "question": "指令系统模拟与仿真作用？", "answer": "软件模拟CPU指令执行逻辑，提前验证指令功能、寻址、运算正确性，流片前排查逻辑错误。" },
+                        { "question": "集成电路设计过程？", "answer": "系统设计→RTL代码编写→功能仿真→逻辑综合→布局布线→时序仿真→晶圆制造、封装测试。" },
+                        { "question": "硬件描述语言作用，Verilog特点？", "answer": "硬件描述语言用代码描述数字电路逻辑；Verilog可完成行为级、寄存器传输级、门级建模，代码可综合生成硬件电路，广泛用于CPU、存储器设计仿真。" },
+                        { "question": "面向SoC的系统级设计含义？", "answer": "SoC片上系统：将CPU、存储器、外设接口、专用加速器全部集成到单块芯片，小型化、低功耗、集成度高。" }
+                    ]
+                }
+            ]
+        };
+
+        let currentChapterIndex = -1;
+        let currentQuestions = [];
+        let questionStates = {};
+        let currentFilter = 'all';
+
+        function init() {
+            loadQuestionStates();
+            renderChapterList();
+            updateStats();
+            
+            document.getElementById('btnRandom').addEventListener('click', handleRandom);
+            document.getElementById('btnShuffle').addEventListener('click', handleShuffle);
+            document.getElementById('btnCollapseAll').addEventListener('click', handleCollapseAll);
+            document.getElementById('btnExpandAll').addEventListener('click', handleExpandAll);
+            document.getElementById('btnShowMastered').addEventListener('click', () => setFilter('mastered'));
+            document.getElementById('btnShowReview').addEventListener('click', () => setFilter('review'));
+            document.getElementById('btnShowAll').addEventListener('click', () => setFilter('all'));
+            
+            document.querySelectorAll('.filter-tabs button').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.filter-tabs button').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    setFilter(e.target.dataset.filter);
+                });
+            });
+
+            if (data.chapters.length > 0) {
+                selectChapter(0);
+            }
+        }
+
+        function loadQuestionStates() {
+            const saved = localStorage.getItem('compArchQuestionStates');
+            if (saved) {
+                questionStates = JSON.parse(saved);
+            }
+        }
+
+        function saveQuestionStates() {
+            localStorage.setItem('compArchQuestionStates', JSON.stringify(questionStates));
+            updateStats();
+        }
+
+        function getQuestionKey(chapterIndex, questionIndex) {
+            return `${chapterIndex}-${questionIndex}`;
+        }
+
+        function getQuestionState(chapterIndex, questionIndex) {
+            const key = getQuestionKey(chapterIndex, questionIndex);
+            return questionStates[key] || 'none';
+        }
+
+        function setQuestionState(chapterIndex, questionIndex, state) {
+            const key = getQuestionKey(chapterIndex, questionIndex);
+            questionStates[key] = state;
+            saveQuestionStates();
+        }
+
+        function renderChapterList() {
+            const list = document.getElementById('chapterList');
+            list.innerHTML = data.chapters.map((chapter, index) => `
+                <li>
+                    <button ${currentChapterIndex === index ? 'class="active"' : ''} onclick="selectChapter(${index})">
+                        <span>${chapter.chapterName}</span>
+                        <span class="chapter-count">${chapter.questionList.length}</span>
+                    </button>
+                </li>
+            `).join('');
+        }
+
+        function selectChapter(index) {
+            currentChapterIndex = index;
+            currentQuestions = [...data.chapters[index].questionList];
+            renderChapterList();
+            renderQuestions();
+            updateChapterInfo();
+        }
+
+        function updateChapterInfo() {
+            const info = document.getElementById('currentChapterInfo');
+            if (currentChapterIndex >= 0) {
+                const chapter = data.chapters[currentChapterIndex];
+                info.innerHTML = `
+                    <span class="current-chapter-title">${chapter.chapterName}</span>
+                    <span class="current-chapter-stats">共 ${currentQuestions.length} 题</span>
+                `;
+            }
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questionContainer');
+            
+            if (currentQuestions.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>暂无题目</h3>
+                        <p>请选择一个章节开始刷题</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const filteredQuestions = currentQuestions.filter((_, index) => {
+                const state = getQuestionState(currentChapterIndex, index);
+                if (currentFilter === 'mastered') return state === 'mastered';
+                if (currentFilter === 'review') return state === 'review';
+                return true;
+            });
+
+            if (filteredQuestions.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>没有符合条件的题目</h3>
+                        <p>请尝试调整筛选条件</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filteredQuestions.map((q, displayIndex) => {
+                const originalIndex = currentQuestions.indexOf(q);
+                const state = getQuestionState(currentChapterIndex, originalIndex);
+                const isMastered = state === 'mastered';
+                const isReview = state === 'review';
+                
+                return `
+                    <div class="question-card ${isMastered ? 'mastered' : ''} ${isReview ? 'review' : ''}" id="question-${originalIndex}">
+                        <div class="question-header">
+                            <span class="question-number">第 ${displayIndex + 1} 题</span>
+                            <div class="question-actions">
+                                <button class="action-btn action-btn-master" onclick="toggleMaster(${originalIndex})">${isMastered ? '✅ 已掌握' : '掌握'}</button>
+                                <button class="action-btn action-btn-review" onclick="toggleReview(${originalIndex})">${isReview ? '⚠️ 待复习' : '标记'}</button>
+                                <button class="action-btn action-btn-reset" onclick="resetState(${originalIndex})">重置</button>
+                            </div>
+                        </div>
+                        <div class="question-text">${q.question}</div>
+                        <div class="answer-section hidden" id="answer-${originalIndex}">
+                            <div class="answer-content">${formatAnswer(q.answer)}</div>
+                        </div>
+                        <button class="answer-toggle" onclick="toggleAnswer(${originalIndex})">
+                            <span id="toggle-icon-${originalIndex}">👁️</span>
+                            <span id="toggle-text-${originalIndex}">查看答案</span>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function formatAnswer(answer) {
+            if (!answer.includes('；') && !answer.includes('。')) {
+                return `<p>${answer}</p>`;
+            }
+            
+            const parts = answer.split(/[；。]/).filter(p => p.trim());
+            return parts.map((part, index) => {
+                if (part.match(/^\d+\./)) {
+                    return `<p>${part}。</p>`;
+                }
+                return `<p>${index + 1}. ${part}。</p>`;
+            }).join('');
+        }
+
+        function toggleAnswer(index) {
+            const answerSection = document.getElementById(`answer-${index}`);
+            const toggleIcon = document.getElementById(`toggle-icon-${index}`);
+            const toggleText = document.getElementById(`toggle-text-${index}`);
+            
+            if (answerSection.classList.contains('hidden')) {
+                answerSection.classList.remove('hidden');
+                answerSection.classList.add('visible');
+                toggleIcon.textContent = '🙈';
+                toggleText.textContent = '隐藏答案';
+            } else {
+                answerSection.classList.remove('visible');
+                answerSection.classList.add('hidden');
+                toggleIcon.textContent = '👁️';
+                toggleText.textContent = '查看答案';
+            }
+        }
+
+        function toggleMaster(index) {
+            const state = getQuestionState(currentChapterIndex, index);
+            if (state === 'mastered') {
+                setQuestionState(currentChapterIndex, index, 'none');
+            } else {
+                setQuestionState(currentChapterIndex, index, 'mastered');
+                if (getQuestionState(currentChapterIndex, index) === 'review') {
+                    setQuestionState(currentChapterIndex, index, 'mastered');
+                }
+            }
+            renderQuestions();
+        }
+
+        function toggleReview(index) {
+            const state = getQuestionState(currentChapterIndex, index);
+            if (state === 'review') {
+                setQuestionState(currentChapterIndex, index, 'none');
+            } else {
+                setQuestionState(currentChapterIndex, index, 'review');
+                if (getQuestionState(currentChapterIndex, index) === 'mastered') {
+                    setQuestionState(currentChapterIndex, index, 'review');
+                }
+            }
+            renderQuestions();
+        }
+
+        function resetState(index) {
+            setQuestionState(currentChapterIndex, index, 'none');
+            renderQuestions();
+        }
+
+        function handleRandom() {
+            const allQuestions = [];
+            data.chapters.forEach((chapter, chapterIndex) => {
+                chapter.questionList.forEach((q, questionIndex) => {
+                    allQuestions.push({ q, chapterIndex, questionIndex });
+                });
+            });
+            
+            const shuffled = allQuestions.sort(() => Math.random() - 0.5);
+            const randomQuestion = shuffled[0];
+            
+            currentChapterIndex = randomQuestion.chapterIndex;
+            currentQuestions = [...data.chapters[currentChapterIndex].questionList];
+            
+            renderChapterList();
+            updateChapterInfo();
+            renderQuestions();
+            
+            setTimeout(() => {
+                const card = document.getElementById(`question-${randomQuestion.questionIndex}`);
+                if (card) {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    card.style.border = '2px solid #fc4a1a';
+                    setTimeout(() => {
+                        card.style.border = '';
+                    }, 2000);
+                }
+            }, 100);
+        }
+
+        function handleShuffle() {
+            currentQuestions.sort(() => Math.random() - 0.5);
+            renderQuestions();
+        }
+
+        function handleCollapseAll() {
+            document.querySelectorAll('.answer-section').forEach(el => {
+                el.classList.remove('visible');
+                el.classList.add('hidden');
+            });
+            document.querySelectorAll('[id^="toggle-icon-"]').forEach(el => el.textContent = '👁️');
+            document.querySelectorAll('[id^="toggle-text-"]').forEach(el => el.textContent = '查看答案');
+        }
+
+        function handleExpandAll() {
+            document.querySelectorAll('.answer-section').forEach(el => {
+                el.classList.remove('hidden');
+                el.classList.add('visible');
+            });
+            document.querySelectorAll('[id^="toggle-icon-"]').forEach(el => el.textContent = '🙈');
+            document.querySelectorAll('[id^="toggle-text-"]').forEach(el => el.textContent = '隐藏答案');
+        }
+
+        function setFilter(filter) {
+            currentFilter = filter;
+            renderQuestions();
+        }
+
+        function updateStats() {
+            let total = 0;
+            let mastered = 0;
+            let review = 0;
+            
+            data.chapters.forEach((chapter, chapterIndex) => {
+                chapter.questionList.forEach((_, questionIndex) => {
+                    total++;
+                    const state = getQuestionState(chapterIndex, questionIndex);
+                    if (state === 'mastered') mastered++;
+                    if (state === 'review') review++;
+                });
+            });
+            
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('masteredCount').textContent = mastered;
+            document.getElementById('reviewCount').textContent = review;
+            
+            const progress = total > 0 ? (mastered / total) * 100 : 0;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+        }
+
+        init();
+    </script>
+</body>
+</html>
